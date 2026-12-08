@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
+    ./opencode.nix
     ./vscodium.nix
   ];
 
@@ -14,7 +15,6 @@
     nixfmt # formatter
     # keys and certificates
     openssl
-    opencode # AI coding agent built for the terminal
   ];
 
   programs = {

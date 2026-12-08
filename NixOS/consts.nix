@@ -42,7 +42,7 @@
     hostId = "a9779b26";
     firewall = {
       # open ports in the firewall
-      allowedTCPPorts = [ ];
+      allowedTCPPorts = [ 4567 ];
       allowedUDPPorts = [ ];
     };
     nameserver = {
