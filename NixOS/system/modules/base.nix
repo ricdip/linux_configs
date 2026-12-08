@@ -61,20 +61,12 @@ in
     man-pages # Linux development manual pages
     lm_sensors # tools for reading hardware sensors (`sensors` command)
     inotify-tools # simple interface to inotify
-    # hardinfo2 # system information and benchmarks for Linux systems
     dmidecode # tool that reads information about system's hardware from the BIOS according to the SMBIOS/DMI standard
     cpu-x # free software that gathers information on CPU, motherboard and more
   ];
 
   # run any command from any nixpkgs packages: `, cowsay "hello"`
   programs.nix-index-database.comma.enable = true;
-
-  # man documentation config
-  # documentation = {
-  #   nixos.includeAllModules = true;
-  #   man.generateCaches = true;
-  #   dev.enable = true;
-  # };
 
   # a list of permissible login shells for user accounts.
   # No need to mention /bin/sh here, it is placed into this list implicitly

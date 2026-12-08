@@ -1,4 +1,4 @@
-{ consts, lib, ... }:
+{ consts, ... }:
 {
   networking = {
     networkmanager = {
@@ -35,23 +35,4 @@
 
   # user groups update
   users.users.${consts.user.name}.extraGroups = [ "networkmanager" ];
-
-  # configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # set DNS fallbacks at startup
-  systemd.services.set-dns-fallbacks = {
-    enable = false;
-    description = "Sets the DNS fallbacks";
-    wantedBy = [ "default.target" ];
-    wants = [ "NetworkManager-wait-online.service" ];
-    after = [ "NetworkManager-wait-online.service" ];
-    script = ''
-      resolvectl dns wlp3s0 ${lib.strings.concatStringsSep " " consts.networking.nameserver.fallback}
-    '';
-    serviceConfig = {
-      Type = "oneshot";
-    };
-  };
 }

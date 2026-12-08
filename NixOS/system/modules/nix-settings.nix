@@ -28,12 +28,12 @@
   };
 
   nixpkgs.config = {
-    allowUnfree = true;
     # workaround for https://github.com/nix-community/home-manager/issues/2942
     allowUnfreePredicate = _: true;
     # required by nvidia driver
     nvidia.acceptLicense = true;
-    problems.handlers."gtk+".broken = "warn";
+    # kept for reference: used in the past to debug a broken gtk+ package
+    # problems.handlers."gtk+".broken = "warn";
   };
 
   programs.nix-index = {

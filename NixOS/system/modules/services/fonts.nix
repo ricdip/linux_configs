@@ -11,6 +11,8 @@
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-color-emoji
+      # monospace
+      jetbrains-mono
       # terminus font
       terminus_font
       # nerdfonts: get only a subset

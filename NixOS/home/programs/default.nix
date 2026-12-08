@@ -24,7 +24,6 @@
     htop # interactive process viewer
     fastfetch # highly customizable system info script (like neofetch)
     btop # monitor of resources
-    # glances # cross-platform curses-based monitoring tool
     just # a handy way to save and run project-specific commands
     gita # command-line tool to manage multiple git repos
     mtr # a network diagnostics tool
@@ -48,8 +47,6 @@
     hyperfine # command-line benchmarking tool (https://github.com/sharkdp/hyperfine)
     procs # better ps (https://github.com/dalance/procs)
     bandwhich # a CLI utility for displaying current network utilization (https://github.com/imsnif/bandwhich)
-    # speedtest-cli # command line speed test utility (https://github.com/sivel/speedtest-cli)
-    # dogdns # command-line DNS client (https://github.com/ogham/dog)(marked as insecure: switch to doggo)
     qrencode # encoding data in a QR Code symbol
     nurl # CLI tool to generate Nix fetcher calls from repository URLs
     file # a program that shows the type of files
@@ -69,13 +66,9 @@
     qpdf # manipulate the structure of PDF files
     lnav # Logfile Navigator
     pdfgrep # CLI tool to search text in PDF files
-    # autojump # `cd` command that learns
-    # lsd # next gen `ls` command
-    # qalculate-gtk # desktop calculator
     onefetch # CLI git information tool
     rpi-imager # Raspberry Pi Imaging Utility
     mermaid-cli # generation of diagrams from text (`mmdc` command)
-    # sublime3 # text editor
     ipcalc # simple IP network calculator
     traceroute # tracks the route taken by packets over an IP network
     # kiwix # offline reader for web content
