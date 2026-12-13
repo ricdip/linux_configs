@@ -211,7 +211,7 @@
           # enable cheatsheet-nvim: searchable cheatsheet for nvim using telescope
           cheatsheet.enable = true;
           # enable hardtime helper for no repeat keybinds
-          hardtime-nvim.enable = true;
+          hardtime-nvim.enable = false;
         };
 
         # enable filetree via neo-tree
