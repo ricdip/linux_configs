@@ -26,7 +26,7 @@
       # UUID of live partition
       uuid = "656dda2c-95ae-4081-b727-1fbd69460ed6";
       # live ISO name
-      isoName = "systemrescue-13.00-amd64.iso";
+      isoName = "debian-13.00-live-amd64.iso";
     };
   };
   hardware = {

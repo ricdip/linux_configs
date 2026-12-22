@@ -42,18 +42,20 @@
           }
         fi
 
-        menuentry "SystemRescue 13.00 ISO (to RAM)" {
+        menuentry "Debian 13.00 Live ISO (to RAM)" {
           insmod part_gpt
           insmod ext2
           insmod loopback
-          echo "Booting SystemRescue ISO..."
+          insmod iso9660
+          echo "Booting Debian 13.00 Live ISO..."
           search --no-floppy --set=iso_fs --fs-uuid ${consts.partitions.live.uuid}
           set iso_file="/iso/${consts.partitions.live.isoName}"
-          set archiso_param="img_dev=/dev/disk/by-uuid/${consts.partitions.live.uuid} img_loop=$iso_file"
           loopback loop ($iso_fs)$iso_file
           set root=(loop)
-          linux /sysresccd/boot/x86_64/vmlinuz archisobasedir=sysresccd $archiso_param iomem=relaxed copytoram
-          initrd /sysresccd/boot/intel_ucode.img /sysresccd/boot/amd_ucode.img /sysresccd/boot/x86_64/sysresccd.img
+          linux  /live/vmlinuz-6.12.122+deb13-amd64 boot=live toram noswap nopersistence \
+              locales=it_IT.UTF-8 keyboard-layouts=it,us keyboard-options=grp:alt_shift_toggle \
+              timezone=Europe/Rome findiso=$iso_file
+          initrd /live/initrd.img-6.12.122+deb13-amd64
         }
       '';
     };
