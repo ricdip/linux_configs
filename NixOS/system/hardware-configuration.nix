@@ -26,6 +26,9 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
+  boot.initrd.luks.devices."crypthddsystem".device =
+    "/dev/disk/by-uuid/b9379ba6-a740-466b-b879-d044822a77aa";
+
   fileSystems."/" = {
     device = "/dev/mapper/crypthddsystem";
     fsType = "btrfs";
@@ -36,9 +39,6 @@
       "space_cache=v2"
     ];
   };
-
-  boot.initrd.luks.devices."crypthddsystem".device =
-    "/dev/disk/by-uuid/b9379ba6-a740-466b-b879-d044822a77aa";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/f7e07e16-f065-49b6-8a65-5f38d10decc8";
@@ -87,56 +87,38 @@
     ];
   };
 
-  boot.initrd.luks.devices."cryptssdsystem".device =
-    "/dev/disk/by-uuid/0a64c059-5368-4b2f-814f-eafd11e92eaf";
-  boot.initrd.luks.devices."cryptssdswap".device =
-    "/dev/disk/by-uuid/d1962db4-c3d7-42e2-bc5a-6b6fe65d0c3f";
-
   fileSystems."/var/cache" = {
-    device = "/dev/mapper/cryptssdsystem";
+    device = "/dev/mapper/crypthddsystem";
     fsType = "btrfs";
     options = [
       "subvol=@var-cache"
       "noatime"
       "compress=zstd"
       "space_cache=v2"
-      "ssd"
-      "discard=async"
     ];
   };
 
   fileSystems."/var/tmp" = {
-    device = "/dev/mapper/cryptssdsystem";
+    device = "/dev/mapper/crypthddsystem";
     fsType = "btrfs";
     options = [
       "subvol=@var-tmp"
       "noatime"
       "compress=zstd"
       "space_cache=v2"
-      "ssd"
-      "discard=async"
     ];
   };
 
   fileSystems."/var/log" = {
-    device = "/dev/mapper/cryptssdsystem";
+    device = "/dev/mapper/crypthddsystem";
     fsType = "btrfs";
     options = [
       "subvol=@var-log"
       "noatime"
       "compress=zstd"
       "space_cache=v2"
-      "ssd"
-      "discard=async"
     ];
   };
-
-  swapDevices = [
-    {
-      device = "/dev/mapper/cryptssdswap";
-      priority = 10;
-    }
-  ];
 
   zramSwap = {
     enable = true;
