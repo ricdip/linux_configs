@@ -12,8 +12,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # Track the "cachix" branch: it always points to the latest commit that is
+      # already in the noctalia.cachix.org binary cache.
+      # NOTE: intentionally NOT setting inputs.nixpkgs.follows here. Overriding
+      # noctalia's nixpkgs changes the derivation hashes and causes cache misses,
+      # which forces a local (slow) quickshell build on every update. The matching
+      # substituter is configured in system/modules/nix-settings.nix.
+      url = "github:noctalia-dev/noctalia/cachix";
     };
     nvf = {
       url = "github:notashelf/nvf";
@@ -48,6 +53,8 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              # move pre-existing files not managed by home manager instead of failing
+              home-manager.backupFileExtension = "hm-backup";
               home-manager.extraSpecialArgs = {
                 inherit consts;
                 inherit inputs;
