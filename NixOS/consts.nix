@@ -13,7 +13,6 @@
     smartd = {
       enable = true;
       hdd = "/dev/disk/by-id/ata-HGST_HTS541075A9E680_JD11001V05WBZM";
-      ssd = "/dev/disk/by-id/ata-KINGSTON_SMSM150S324G_50026B723109DF0A";
     };
   };
   applications = {

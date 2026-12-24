@@ -14,12 +14,6 @@
           -o on -S on -n standby,q -s (S/../(08|22)/./22|L/../(01|15)/./18)
         '';
       }
-      {
-        device = consts.system.smartd.ssd;
-        options = ''
-          -o on -S on -n standby,q -s (S/../(08|22)/./23|L/../(01|15)/./19)
-        '';
-      }
     ];
     notifications = {
       x11 = {
